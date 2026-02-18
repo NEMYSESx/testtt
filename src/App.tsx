@@ -7,7 +7,7 @@ import Cake from './components/Cake';
 import Fireworks from './components/Fireworks';
 import './App.css';
 
-type Scene = 'WELCOME' | 'MUSIC' | 'FLOWERS' | 'GAME' | 'CAKE' | 'FIREWORKS';
+// Scene type removed
 
 import Gift from './components/Gift';
 
