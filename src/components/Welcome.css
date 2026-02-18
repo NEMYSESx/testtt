@@ -1,0 +1,114 @@
+.welcome-container {
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    transition: background-color 0.8s ease;
+}
+
+.welcome-container.bright {
+    background-color: #fff;
+    color: #333;
+}
+
+.welcome-button {
+    padding: 15px 30px;
+    font-size: 1.5rem;
+    background-color: #ff4747;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    animation: pulse 2s infinite;
+}
+
+.welcome-button:hover {
+    transform: scale(1.1);
+    background-color: #ff1f1f;
+}
+
+.message-container {
+    text-align: center;
+    animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.pop-up-message {
+    font-size: 3rem;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    background: linear-gradient(45deg, #ff00cc, #3333ff, #00ccff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.continue-button {
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: fadeIn 1s 1s forwards;
+}
+
+.continue-button:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+.welcome-container.bright .continue-button {
+    border-color: #333;
+    color: #333;
+}
+
+.welcome-container.bright .continue-button:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 71, 71, 0.7);
+    }
+
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(255, 71, 71, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 71, 71, 0);
+    }
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(50px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}

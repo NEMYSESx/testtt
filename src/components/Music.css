@@ -1,0 +1,120 @@
+@import url(https://fonts.googleapis.com/css?family=Raleway:400,500,300,600,700,800);
+
+.music-container {
+  height: 100vh;
+  width: 100vw;
+  background-image: radial-gradient(#374566, #010203);
+  color: #ccc;
+  font-family: Raleway, sans-serif;
+  letter-spacing: 0.15em;
+  font-size: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.music-canvas {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wishes {
+  width: 30em;
+  font-size: 1.5em;
+  margin: calc(50vh - 6.7em) auto;
+  border: 1px dotted;
+  text-align: center;
+  background: hsla(210, 50%, 15%, 0.75);
+  position: relative;
+  z-index: 2;
+  padding: 1em;
+}
+
+.word-span {
+  display: inline-block;
+  /* Ensure spans behave correctly for transform */
+}
+
+.word-span.jump {
+  animation: jump 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0s 2 alternate;
+}
+
+@keyframes jump {
+  to {
+    transform: translateY(-0.7em);
+  }
+}
+
+.please-click {
+  position: absolute;
+  background: hsla(210, 50%, 15%, 0.75);
+  font-size: 80%;
+  width: 10em;
+  text-align: center;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  cursor: pointer;
+  padding: 1em;
+  border-radius: 8px;
+  animation: jump 1s ease-in-out infinite alternate;
+}
+
+.please-click span {
+  font-size: 200%;
+  display: block;
+}
+
+.control {
+  text-align: center;
+  margin-top: 1em;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+}
+
+input[type="range"]:focus {
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 3px;
+  cursor: pointer;
+  background: #777;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  border: 3px solid #374566;
+  background: #777;
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -9px;
+}
+
+.next-button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #ff4747;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  z-index: 10;
+  pointer-events: auto;
+}

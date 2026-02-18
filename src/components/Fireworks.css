@@ -1,0 +1,45 @@
+.fireworks-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-color: #121212;
+    overflow: hidden;
+}
+
+.fireworks-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.fireworks-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-family: 'Raleway', sans-serif;
+    text-align: center;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.fireworks-text p {
+    font-size: 4rem;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    animation: fadeInText 3s ease-in forwards;
+}
+
+@keyframes fadeInText {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}

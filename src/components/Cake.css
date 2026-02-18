@@ -1,0 +1,234 @@
+@import url(https://fonts.googleapis.com/css?family=Lato:300italic);
+
+.cake-container {
+    width: 100vw;
+    height: 100vh;
+    scrollbar-width: none;
+    overflow: hidden;
+    background: #ee9ca7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.name {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+#cake-svg {
+    display: block;
+    position: relative;
+    margin: 0;
+}
+
+.cake-wrapper {
+    position: relative;
+    width: 200px;
+    height: 500px;
+    margin: -10em auto 0 auto;
+}
+
+/* Candle */
+.candle {
+    background: #ffffff;
+    border-radius: 10px;
+    position: absolute;
+    top: 370px;
+    /* Aligned with the top of the cake in SVG */
+    left: 50%;
+    margin-left: -2.5px;
+    margin-top: -8.33333333px;
+    width: 5px;
+    height: 35px;
+    transform: translateY(-300px);
+    /* Initial state */
+    backface-visibility: hidden;
+    animation: in 500ms 6s ease-out forwards;
+    z-index: 10;
+    transition: opacity 0.5s;
+}
+
+.candle.out .fuego {
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.candle:after,
+.candle:before {
+    background: rgba(255, 0, 0, 0.4);
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2.22222222px;
+}
+
+.candle:after {
+    top: 25%;
+    left: 0;
+}
+
+.candle:before {
+    top: 45%;
+    left: 0;
+}
+
+/* Fire */
+.fuego {
+    border-radius: 100%;
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    margin-left: -3.3px;
+    width: 6.66666667px;
+    height: 18px;
+}
+
+.fuego:nth-child(1) {
+    animation: fuego 2s 6.5s infinite;
+}
+
+.fuego:nth-child(2) {
+    animation: fuego 1.5s 6.5s infinite;
+}
+
+.fuego:nth-child(3) {
+    animation: fuego 1s 6.5s infinite;
+}
+
+.fuego:nth-child(4) {
+    animation: fuego 0.5s 6.5s infinite;
+}
+
+.fuego:nth-child(5) {
+    animation: fuego 0.2s 6.5s infinite;
+}
+
+/* Animation Fire */
+@keyframes fuego {
+
+    0%,
+    100% {
+        background: rgba(254, 248, 97, 0.5);
+        box-shadow: 0 0 40px 10px rgba(248, 233, 209, 0.2);
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        background: rgba(255, 50, 0, 0.1);
+        box-shadow: 0 0 40px 20px rgba(248, 233, 209, 0.2);
+        transform: translateY(-20px) scale(0);
+    }
+}
+
+@keyframes in {
+    to {
+        transform: translateY(0);
+    }
+}
+
+.text {
+    color: #CC5500;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-style: italic;
+    text-align: center;
+    position: absolute;
+    bottom: 10%;
+}
+
+.text h1 {
+    font-size: 1.4em;
+}
+
+.blow-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #CC5500;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    pointer-events: auto;
+}
+
+/* Balloons */
+.balloon {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    background: #ff4747;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    bottom: -120px;
+    z-index: 100;
+    animation: floatUp 10s linear infinite;
+    opacity: 0.9;
+}
+
+.balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.7);
+    transform: translateX(-50%);
+}
+
+.balloon:nth-child(1) {
+    left: 10%;
+    background: #ff4747;
+    animation-duration: 8s;
+    animation-delay: 0s;
+}
+
+.balloon:nth-child(2) {
+    left: 20%;
+    background: #47ff47;
+    animation-duration: 10s;
+    animation-delay: 2s;
+}
+
+.balloon:nth-child(3) {
+    left: 80%;
+    background: #4747ff;
+    animation-duration: 9s;
+    animation-delay: 1s;
+}
+
+.balloon:nth-child(4) {
+    left: 90%;
+    background: #ffff47;
+    animation-duration: 7s;
+    animation-delay: 3s;
+}
+
+.balloon:nth-child(5) {
+    left: 5%;
+    background: #ff47ff;
+    animation-duration: 11s;
+    animation-delay: 1.5s;
+}
+
+.balloon:nth-child(6) {
+    left: 85%;
+    background: #47ffff;
+    animation-duration: 12s;
+    animation-delay: 2.5s;
+}
+
+@keyframes floatUp {
+    0% {
+        bottom: -120px;
+        transform: rotate(0deg);
+    }
+
+    100% {
+        bottom: 120vh;
+        transform: rotate(10deg);
+    }
+}
